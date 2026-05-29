@@ -92,29 +92,34 @@ npm install
 
 Create:
 
-```txt
+
 .env
-```
 
 Add:
 
-```env
-PORT=5000
+  
+env
 
-MONGO_URI=your_mongodb_connection_string
-
-URBANEBOLT_BASE_URL=https://uat.urbanebolt.in/api/v1
-
-URBANEBOLT_USERNAME=your_username
-
-URBANEBOLT_PASSWORD=your_password
-
-REQUEST_TIMEOUT=10000
-
-RETRY_COUNT=3
-```
+| Variable | Description |
+|-----------|-------------|
+| PORT | Application Port |
+| MONGO_URI | MongoDB Connection String |
+| URBANEBOLT_BASE_URL | Courier API Base URL |
+| URBANEBOLT_USERNAME | Courier Username |
+| URBANEBOLT_PASSWORD | Courier Password |
+| REQUEST_TIMEOUT | API Timeout |
+| RETRY_COUNT | Retry Attempts |
 
 ---
+
+# Supported Couriers
+
+| Courier | Status |
+|----------|--------|
+| UrbaneBolt | Implemented |
+| MockCourier | Implemented |
+| Delhivery | Planned |
+| Shiprocket | Planned |
 
 ## 4. Start Application
 
@@ -317,6 +322,31 @@ No controller or route changes required.
 * Bulk processing handled in-request for simplicity
 
 ---
+
+# Sample Success Response 
+
+{
+  "success": true,
+  "data": {
+    "order_id": "ORDER5001",
+    "awb_number": "200000006559",
+    "status": "CREATED"
+  }
+}
+
+# Sample Error Response
+
+{
+  "success": false,
+  "error": {
+    "code": "UNSUPPORTED_COURIER",
+    "message": "Unsupported courier partner",
+    "supported_couriers": [
+      "urbanebolt",
+      "mockcourier"
+    ]
+  }
+} 
 
 # Tradeoffs
 

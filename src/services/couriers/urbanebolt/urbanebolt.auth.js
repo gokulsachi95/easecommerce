@@ -29,7 +29,7 @@ class UrbaneBoltAuth {
         throw new Error("Authentication failed");
       }
 
-      this.token = response.data.token;
+      this.token = response.data.access_token;
       return this.token;
     } catch (err) {
       console.error("AUTH ERROR:", err.response?.data || err.message);
