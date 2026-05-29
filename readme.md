@@ -354,3 +354,281 @@ Current implementation processes bulk requests inside the HTTP request lifecycle
 
 
 This simplified implementation was chosen for assignment scope and readability.
+
+
+## Curl requests
+
+  1. Tracking
+
+  curl --location 'http://localhost:5000/api/v1/orders/BULK9002/track'
+
+  2. Create Order
+
+  curl --location 'http://localhost:5000/api/v1/orders' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "courier_partner": "urbanebolt",
+  "order_id": "ORDER619",
+  "payment_mode": "PREPAID",
+  "service_type": "NDD",
+  "invoice": {
+    "number": "INV5001",
+    "date": "2026-05-28",
+    "value": 100
+  },
+
+  "package": {
+    "weight": 1,
+    "length": 10,
+    "breadth": 10,
+    "height": 10,
+    "pieces": 1
+  },
+
+  "customer": {
+    "name": "John Doe",
+    "phone": "9999999999",
+    "email": "john@test.com"
+  },
+
+  "pickup": {
+    "name": "Warehouse",
+    "phone": "9999999999",
+    "email": "warehouse@test.com",
+    "address": "MG Road Bangalore Karnataka",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "country": "INDIA",
+    "pincode": 122017
+  },
+
+  "delivery": {
+    "name": "John Doe",
+    "phone": "9999999999",
+    "email": "john@test.com",
+    "address": "Anna Salai Chennai Tamil Nadu",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "country": "INDIA",
+    "pincode": 122001
+  },
+
+  "items": [
+    {
+      "name": "iPhone",
+      "quantity": 1,
+      "declared_value": 100
+    }
+  ]
+}'
+
+  3. Bulk Create Order
+
+curl --location 'http://localhost:5000/api/v1/orders/bulk' \
+--header 'Content-Type: application/json' \
+--header 'Cookie: csrftoken=SuZfjeJQJQNlDaNxRJgaMqylRWlqogsL' \
+--data-raw '{
+  "orders": [
+    {
+      "courier_partner": "urbanebolt",
+
+      "order_id": "BULK9001",
+
+      "payment_mode": "PREPAID",
+
+      "service_type": "NDD",
+
+      "invoice": {
+        "number": "INV9001",
+        "date": "2026-05-28",
+        "value": 100
+      },
+
+      "package": {
+        "weight": 1,
+        "length": 10,
+        "breadth": 10,
+        "height": 10,
+        "pieces": 1
+      },
+
+      "customer": {
+        "name": "John Doe",
+        "phone": "9999999999",
+        "email": "john@test.com"
+      },
+
+      "pickup": {
+        "name": "Warehouse",
+        "phone": "9999999999",
+        "email": "warehouse@test.com",
+        "address": "MG Road Bangalore Karnataka",
+        "city": "Bangalore",
+        "state": "Karnataka",
+        "country": "INDIA",
+        "pincode": 122017
+      },
+
+      "delivery": {
+        "name": "John Doe",
+        "phone": "9999999999",
+        "email": "john@test.com",
+        "address": "Anna Salai Chennai Tamil Nadu",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "country": "INDIA",
+        "pincode": 122001
+      },
+
+      "items": [
+        {
+          "name": "iPhone",
+          "quantity": 1,
+          "declared_value": 100
+        }
+      ]
+    },
+
+    {
+      "courier_partner": "urbanebolt",
+
+      "order_id": "BULK9002",
+
+      "payment_mode": "PREPAID",
+
+      "service_type": "NDD",
+
+      "invoice": {
+        "number": "INV9002",
+        "date": "2026-05-28",
+        "value": 200
+      },
+
+      "package": {
+        "weight": 2,
+        "length": 12,
+        "breadth": 12,
+        "height": 12,
+        "pieces": 1
+      },
+
+      "customer": {
+        "name": "Rahul Sharma",
+        "phone": "8888888888",
+        "email": "rahul@test.com"
+      },
+
+      "pickup": {
+        "name": "Delhi Warehouse",
+        "phone": "8888888888",
+        "email": "warehouse@test.com",
+        "address": "Connaught Place Delhi",
+        "city": "Delhi",
+        "state": "Delhi",
+        "country": "INDIA",
+        "pincode": 110001
+      },
+
+      "delivery": {
+        "name": "Rahul Sharma",
+        "phone": "8888888888",
+        "email": "rahul@test.com",
+        "address": "Whitefield Bangalore Karnataka",
+        "city": "Bangalore",
+        "state": "Karnataka",
+        "country": "INDIA",
+        "pincode": 122017
+      },
+
+      "items": [
+        {
+          "name": "Samsung TV",
+          "quantity": 1,
+          "declared_value": 200
+        }
+      ]
+    }
+  ]
+}'
+
+  4. Cancel
+
+curl --location 'http://localhost:5000/api/v1/orders/BULK9002/cancel' \
+--header 'Content-Type: application/json' \
+--data '{
+  "courier_partner": "urbanebolt"
+}'
+
+  5. Mockcourier
+
+curl --location 'http://localhost:5000/api/v1/orders' \
+--header 'Content-Type: application/json' \
+--data '{
+    "courier_partner": "mockcourier",
+    "order_id": "MOCK1005",
+    "payment_mode": "PREPAID"
+}'
+
+  6. Unsupported Courier
+
+curl --location 'http://localhost:5000/api/v1/orders' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "courier_partner": "dhl",
+
+  "order_id": "ORDER5001",
+
+  "payment_mode": "PREPAID",
+
+  "service_type": "NDD",
+
+  "invoice": {
+    "number": "INV5001",
+    "date": "2026-05-28",
+    "value": 100
+  },
+
+  "package": {
+    "weight": 1,
+    "length": 10,
+    "breadth": 10,
+    "height": 10,
+    "pieces": 1
+  },
+
+  "customer": {
+    "name": "John Doe",
+    "phone": "9999999999",
+    "email": "john@test.com"
+  },
+
+  "pickup": {
+    "name": "Warehouse",
+    "phone": "9999999999",
+    "email": "warehouse@test.com",
+    "address": "MG Road Bangalore Karnataka",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "country": "INDIA",
+    "pincode": 122017
+  },
+
+  "delivery": {
+    "name": "John Doe",
+    "phone": "9999999999",
+    "email": "john@test.com",
+    "address": "Anna Salai Chennai Tamil Nadu",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "country": "INDIA",
+    "pincode": 122001
+  },
+
+  "items": [
+    {
+      "name": "iPhone",
+      "quantity": 1,
+      "declared_value": 100
+    }
+  ]
+}'
